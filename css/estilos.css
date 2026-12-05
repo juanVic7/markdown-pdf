@@ -1,0 +1,531 @@
+/* ==========================================================================
+   MODELOS DE ESTILO DO DOCUMENTO (data-estilo no .paper)
+
+   O modelo "classico" é o visual original e não tem regras aqui: ele é o próprio
+   document.css. Os demais modelos primeiro recebem um RESET neutro (baixa
+   especificidade, via :where) e depois suas regras próprias.
+
+   Especificidade (de propósito):
+     document.css (base e print)  #conteudo h1        -> (1,0,1)
+     reset dos modelos            .paper #conteudo h1 -> (1,1,1)   vence a base
+     modelo                       .paper[data-estilo] #conteudo h1 -> (1,2,1)  vence o reset
+
+   Os seletores usam :is(#conteudo, .md) para valer também nas miniaturas do
+   seletor de modelos (.md). Só usam variáveis de cor da paleta, então todos os
+   modelos funcionam com qualquer cor escolhida.
+
+   Fidelidade com o PDF: nada aqui mexe em largura, margem ou @page. Os modelos
+   só mudam o acabamento (bordas, fundos, caixas). Fundos coloridos são forçados
+   na impressão pelo bloco @media print no fim deste arquivo.
+*/
+
+
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h1, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h2, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h3, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h4, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h5, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) h6 {
+    margin: 1.2em 0 .5em;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: left;
+    display: block;
+    width: auto;
+    position: static;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) blockquote {
+    margin: 16px 0;
+    padding: 3px 14px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-style: normal;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border: 0;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) th, .paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) td {
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) th {
+    font-weight: 700;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) tr:nth-child(even) {
+    background: none;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) hr {
+    margin: 22px 0;
+    height: 0;
+    border: 0;
+    background: none;
+}
+
+.paper:where([data-estilo]:not([data-estilo="classico"])) :is(#conteudo, .md) pre {
+    border: 0;
+    border-radius: 7px;
+}
+
+
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h1 {
+    font-size: 2.4em;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    color: var(--cor-titulo);
+    margin: 0 0 .7em;
+    padding-bottom: .3em;
+    border-bottom: 4px double var(--cor-subtitulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h1:not(:first-child) {
+    margin-top: 1.8em;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h1 + p::first-letter {
+    float: left;
+    font-size: 2.5em;
+    line-height: .86;
+    font-weight: 700;
+    padding: .05em .09em 0 0;
+    color: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h2 {
+    font-size: 1.02em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--cor-subtitulo);
+    margin: 2.2em 0 .9em;
+    padding-top: .75em;
+    border-top: 1px solid var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h3 {
+    font-size: 1.3em;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--cor-titulo);
+    margin: 1.6em 0 .4em;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h4 {
+    font-size: .85em;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--cor-titulo);
+    margin: 1.4em 0 .4em;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h5 {
+    font-size: .85em;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) h6 {
+    font-size: .85em;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) strong {
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) a {
+    color: var(--cor-subtitulo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) hr {
+    height: auto;
+    overflow: visible;
+    margin: 2.2em 0;
+    text-align: center;
+    color: var(--cor-subtitulo);
+    line-height: 1;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) hr::after {
+    content: "\25C6   \25C6   \25C6";
+    font-size: .65em;
+    letter-spacing: .35em;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) blockquote {
+    position: relative;
+    margin: 1.7em 0;
+    padding: .3em 1.2em .3em 2.6em;
+    font-size: 1.12em;
+    font-style: italic;
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) blockquote::before {
+    content: "\201C";
+    position: absolute;
+    left: .05em;
+    top: -.12em;
+    font-size: 3.6em;
+    line-height: 1;
+    font-style: normal;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) blockquote > :first-child {
+    margin-top: 0;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) th {
+    font-size: .82em;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--cor-subtitulo);
+    border-top: 2px solid var(--cor-titulo);
+    border-bottom: 1px solid var(--cor-titulo);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) td {
+    border-bottom: 1px solid var(--cor-suave);
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) :not(pre) > code {
+    background: var(--cor-bloco);
+    color: var(--cor-titulo);
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+
+.paper[data-estilo="editorial"] :is(#conteudo, .md) li::marker {
+    color: var(--cor-subtitulo);
+}
+
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h1 {
+    background: linear-gradient(135deg, var(--cor-titulo), var(--cor-subtitulo));
+    color: #fff;
+    padding: .5em .7em;
+    border-radius: 12px;
+    font-size: 1.9em;
+    line-height: 1.15;
+    margin: 0 0 .7em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h1:not(:first-child) {
+    margin-top: 1.8em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h2 {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--cor-suave);
+    color: var(--cor-titulo);
+    padding: .25em .85em;
+    border-radius: 999px;
+    font-size: 1.2em;
+    line-height: 1.3;
+    margin: 1.6em 0 .7em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h3 {
+    font-size: 1.15em;
+    color: var(--cor-titulo);
+    margin: 1.4em 0 .4em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h3::before {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: .5em;
+    border-radius: 50%;
+    background: var(--cor-subtitulo);
+    margin-right: .5em;
+    vertical-align: .1em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h4 {
+    font-size: 1em;
+    color: var(--cor-subtitulo);
+    margin: 1.2em 0 .3em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h5 {
+    font-size: 1em;
+    color: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) h6 {
+    font-size: 1em;
+    color: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) strong {
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) a {
+    color: var(--cor-subtitulo);
+    text-decoration: underline;
+    text-decoration-color: var(--cor-suave);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) hr {
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--cor-subtitulo), transparent);
+    margin: 1.8em 0;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) blockquote {
+    margin: 1.3em 0;
+    padding: .4em 1.1em;
+    background: var(--cor-bloco);
+    border: 1px solid var(--cor-suave);
+    border-left: 5px solid var(--cor-subtitulo);
+    border-radius: 12px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) blockquote > :first-child {
+    margin-top: 0;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) th {
+    background: var(--cor-tabela);
+    color: #fff;
+    padding: .55em .8em;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) td {
+    padding: .55em .8em;
+    border-bottom: 1px solid var(--cor-suave);
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) tr:nth-child(even) td {
+    background: var(--cor-tabela-alternada);
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) :not(pre) > code {
+    background: var(--cor-suave);
+    color: var(--cor-titulo);
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) pre {
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.paper[data-estilo="moderno"] :is(#conteudo, .md) li::marker {
+    color: var(--cor-subtitulo);
+}
+
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h1 {
+    position: relative;
+    font-size: 1.9em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    line-height: 1.15;
+    color: var(--cor-titulo);
+    margin: 0 0 1em;
+    padding-bottom: .5em;
+    border-bottom: 1px solid var(--cor-suave);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h1:not(:first-child) {
+    margin-top: 1.8em;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 72px;
+    height: 4px;
+    background: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h2 {
+    font-size: 1.4em;
+    color: var(--cor-titulo);
+    margin: 1.8em 0 .6em;
+    padding-bottom: .25em;
+    border-bottom: 1px solid var(--cor-suave);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h3 {
+    font-size: 1.15em;
+    color: var(--cor-subtitulo);
+    margin: 1.5em 0 .4em;
+    padding-left: .6em;
+    border-left: 3px solid var(--cor-subtitulo);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h4 {
+    font-size: 1em;
+    color: var(--cor-titulo);
+    margin: 1.3em 0 .3em;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h5 {
+    font-size: 1em;
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) h6 {
+    font-size: 1em;
+    color: var(--cor-titulo);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) .num-top {
+    display: inline-block;
+    min-width: 1.7em;
+    height: 1.7em;
+    line-height: 1.7em;
+    padding: 0 .3em;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--cor-titulo);
+    color: #fff;
+    font-size: .7em;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-right: .4em;
+    vertical-align: .2em;
+    box-sizing: border-box;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) .num-sub {
+    margin-right: .2em;
+    font-weight: 700;
+    opacity: .7;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) .num-sep {
+    display: none;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) a {
+    color: var(--cor-subtitulo);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) hr {
+    border-top: 1px solid var(--cor-suave);
+    margin: 2em 0;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) blockquote {
+    margin: 1.3em 0;
+    padding: .2em 1em .4em;
+    background: var(--cor-bloco);
+    border: 1px solid var(--cor-suave);
+    border-left: 4px solid var(--cor-subtitulo);
+    border-radius: 4px;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) blockquote::before {
+    content: "NOTA";
+    display: block;
+    margin-top: .5em;
+    font-size: .68em;
+    font-weight: 700;
+    letter-spacing: .16em;
+    color: var(--cor-subtitulo);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) blockquote p {
+    margin: .4em 0;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) th {
+    background: var(--cor-titulo);
+    color: #fff;
+    font-size: .85em;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .6em .8em;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) td {
+    padding: .6em .8em;
+    border-bottom: 1px solid var(--cor-suave);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) tr:nth-child(even) {
+    background: var(--cor-tabela-alternada);
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) :not(pre) > code {
+    background: var(--cor-bloco);
+    color: var(--cor-titulo);
+    border: 1px solid var(--cor-suave);
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+
+.paper[data-estilo="relatorio"] :is(#conteudo, .md) li::marker {
+    color: var(--cor-subtitulo);
+    font-weight: 700;
+}
+
+
+@media print {
+    .paper[data-estilo] #conteudo {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

@@ -1,0 +1,358 @@
+/* 
+   DOCUMENTO — estilização da folha (preview) e do PDF exportado.
+
+   ATENÇÃO: este arquivo é separado do CSS da interface de propósito.
+   As regras de @media print (principalmente as com !important) garantem que
+   o PDF gerado por window.print() tenha a mesma aparência da pré-visualização.
+   Não remova nem altere dimensões/margens aqui sem testar o PDF.
+*/
+
+:root {
+    --fonte: "Inter", Arial, sans-serif;
+    --tamanho-fonte: 15px;
+    --linha: 1.4;
+    --cor-texto: #222222;
+    --cor-titulo: #1e3a8a;
+    --cor-subtitulo: #2563eb;
+    --cor-destaque: #2563eb;
+    --cor-suave: #dbeafe;
+    --cor-bloco: #eff6ff;
+    --cor-fundo: #ffffff;
+    --cor-tabela: #2563eb;
+    --cor-tabela-alternada: #f8fafc;
+    --margem: 0.7cm;
+    --tamanho-codigo: 8.8px;
+    --codigo-fundo: #1e293b;
+    --codigo-texto: #e2e8f0;
+    --zoom: 1;
+}
+
+.paper-stage {
+    position: relative;
+    margin: 0 auto;
+    flex: none;
+}
+
+.paper {
+    position: relative;
+    display: block;
+    width: 210mm;
+    min-height: 297mm;
+    padding: var(--margem);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    text-align: left;
+    transform: scale(var(--zoom));
+    transform-origin: top left;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.paper[data-formato="A5"] {
+    width: 148mm;
+    min-height: 210mm;
+}
+
+.paper[data-formato="Letter"] {
+    width: 216mm;
+    min-height: 279mm;
+}
+
+.paper[data-orientacao="landscape"] {
+    width: 297mm;
+    min-height: 210mm;
+}
+
+.paper[data-formato="A5"][data-orientacao="landscape"] {
+    width: 210mm;
+    min-height: 148mm;
+}
+
+.paper[data-formato="Letter"][data-orientacao="landscape"] {
+    width: 279mm;
+    min-height: 216mm;
+}
+
+.paper-guides {
+    position: absolute;
+    inset: var(--margem) 0 0 0;
+    pointer-events: none;
+    display: none;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--guia-altura) - 2px),
+        rgba(220, 38, 38, 0.55) calc(var(--guia-altura) - 2px),
+        rgba(220, 38, 38, 0.55) var(--guia-altura)
+    );
+}
+
+.paper[data-guias="on"] .paper-guides {
+    display: block;
+}
+
+:is(#conteudo, .md) {
+    width: 100%;
+    font-family: var(--fonte);
+    font-size: var(--tamanho-fonte);
+    line-height: var(--linha);
+    overflow-wrap: break-word;
+}
+
+:is(#conteudo, .md) h1 {
+    margin: 0 0 18px;
+    padding-bottom: 8px;
+    color: var(--cor-titulo);
+    border-bottom: 2px solid var(--cor-subtitulo);
+    font-size: 2em;
+}
+
+:is(#conteudo, .md) h2 {
+    margin: 24px 0 12px;
+    padding-left: 10px;
+    color: var(--cor-subtitulo);
+    border-left: 5px solid var(--cor-subtitulo);
+    font-size: 1.45em;
+}
+
+:is(#conteudo, .md) h3 {
+    margin: 20px 0 10px;
+    color: var(--cor-subtitulo);
+    font-size: 1.2em;
+}
+
+:is(#conteudo, .md) h4,
+:is(#conteudo, .md) h5,
+:is(#conteudo, .md) h6 {
+    color: var(--cor-titulo);
+}
+
+:is(#conteudo, .md) strong {
+    color: var(--cor-titulo);
+}
+
+:is(#conteudo, .md) a {
+    color: var(--cor-subtitulo);
+}
+
+:is(#conteudo, .md) hr {
+    margin: 22px 0;
+    border: 0;
+    border-top: 2px solid var(--cor-suave);
+}
+
+:is(#conteudo, .md) code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: var(--cor-suave);
+    color: var(--cor-titulo);
+    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    font-size: var(--tamanho-codigo);
+}
+
+:is(#conteudo, .md) pre {
+    padding: 14px;
+    overflow-x: auto;
+    border-radius: 7px;
+    background: var(--codigo-fundo);
+    color: var(--codigo-texto);
+}
+
+:is(#conteudo, .md) pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.paper[data-quebra-codigo="on"] #conteudo pre {
+    overflow-x: visible;
+}
+
+.paper[data-quebra-codigo="on"] #conteudo pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+:is(#conteudo, .md) blockquote {
+    margin: 16px 0;
+    padding: 3px 14px;
+    border-left: 4px solid var(--cor-subtitulo);
+    border-radius: 8px;
+    background: var(--cor-bloco);
+    color: var(--cor-texto);
+}
+
+:is(#conteudo, .md) table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+}
+
+:is(#conteudo, .md) th {
+    background: var(--cor-tabela);
+    color: white;
+}
+
+:is(#conteudo, .md) th,
+:is(#conteudo, .md) td {
+    padding: 8px;
+    border: 1px solid var(--cor-suave);
+    text-align: left;
+}
+
+:is(#conteudo, .md) tr:nth-child(even) {
+    background: var(--cor-tabela-alternada);
+}
+
+:is(#conteudo, .md) img {
+    max-width: 100%;
+}
+
+:is(#conteudo, .md) ul,
+:is(#conteudo, .md) ol {
+    padding-left: 28px;
+}
+
+:is(#conteudo, .md) input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+@media print {
+    @page {
+        margin: 0.5cm 0;
+    }
+
+    html,
+    body {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    .topbar,
+    .dock,
+    .sheet,
+    .sheet-backdrop,
+    .toasts,
+    .editor-pane,
+    .preview-toolbar,
+    .zoom-bar,
+    .dropzone,
+    .view-switch,
+    .sidebar,
+    .paper-guides {
+        display: none !important;
+    }
+
+    .app,
+    .workspace,
+    .panes,
+    .preview-pane,
+    .preview-container {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    .paper-stage {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .paper {
+        display: block;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    #conteudo {
+        width: 100%;
+        margin: 0;
+    }
+
+    #conteudo th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: var(--cor-tabela);
+        color: white;
+    }
+
+    #conteudo tr:nth-child(even) {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: var(--cor-tabela-alternada);
+    }
+
+    #conteudo pre {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: var(--codigo-fundo);
+        color: var(--codigo-texto);
+    }
+
+    #conteudo blockquote {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: var(--cor-bloco);
+        color: var(--cor-texto);
+    }
+
+    #conteudo hr {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border-top-color: var(--cor-suave);
+    }
+
+    #conteudo code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: var(--cor-suave);
+        color: var(--cor-titulo);
+    }
+
+    #conteudo h1 {
+        color: var(--cor-titulo);
+        border-bottom-color: var(--cor-subtitulo);
+    }
+
+    #conteudo h2 {
+        color: var(--cor-subtitulo);
+        border-left-color: var(--cor-subtitulo);
+    }
+
+    #conteudo h3 {
+        color: var(--cor-subtitulo);
+    }
+
+    #conteudo h4,
+    #conteudo h5,
+    #conteudo h6,
+    #conteudo strong {
+        color: var(--cor-titulo);
+    }
+
+    #conteudo a {
+        color: var(--cor-subtitulo);
+    }
+
+    #conteudo th,
+    #conteudo tr,
+    #conteudo pre,
+    #conteudo blockquote {
+        break-inside: avoid;
+    }
+}
