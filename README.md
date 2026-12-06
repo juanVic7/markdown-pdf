@@ -2,7 +2,7 @@
 
 Aplicação web estática para escrever, visualizar e converter documentos **Markdown** em **PDF** estilizado diretamente no navegador, sem necessidade de backend ou etapa de build.
 
-🔗 **Acesse online:** [GitHub Pages](https://juanvic7.github.io/markdown-pdf/)
+🔗 **Acesse online:** [Markdown PDF](https://juanvic7.github.io/markdown-pdf/)
 
 ---
 
